@@ -1,0 +1,19 @@
+$families: (
+	'Roboto': 'roboto',
+	'Roboto Condensed': 'roboto-condensed',
+	'JetBrains Mono': 'jetbrains-mono',
+);
+
+@each $family, $file in $families {
+	@each $weight in (400, 700) {
+		@each $style in (normal, italic) {
+			@font-face {
+				font-family: $family;
+				font-style: $style;
+				font-display: swap;
+				font-weight: $weight;
+				src: url('../fonts/#{$file}-latin-#{$weight}-#{$style}.woff2') format('woff2');
+			}
+		}
+	}
+}

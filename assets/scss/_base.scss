@@ -2,7 +2,7 @@ $content-width: 40rem;
 
 $font-body: 'Roboto', sans-serif;
 $font-heading: 'Roboto Condensed', sans-serif;
-$font-mono: 'DejaVu Mono', monospace;
+$font-mono: 'JetBrains Mono', monospace;
 
 @mixin mobile {
 	@media (max-width: 640px) {

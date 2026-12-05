@@ -9,9 +9,7 @@
 		</div>
 		<div class="site-description">
 			<h2>{{ .Title }}</h2>
-			{{- /* .Lastmod is the article file's last git commit (see hugo.toml's
-						 [frontmatter]); only worth showing when that's a later day than
-						 publication, not a same-day fix. */}}
+			{{- /* .Lastmod is the article file's last git commit. */}}
 			<p class="post-date">
 				<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
 				{{- if gt (.Lastmod.UTC.Format "2006-01-02") (.Date.UTC.Format "2006-01-02") }}
@@ -28,7 +26,22 @@
 	{{ partial "footer.html" . }}
 
 	<script src="{{ "js/local-time.js" | relURL }}"></script>
-	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	{{- /* SweetAlert2 fetched at build. */}}
+	{{- $url := "https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26/dist/sweetalert2.all.min.js" }}
+	{{- $hash := "sha256-abFNK2a+0yFIdCoQ2tBTAeoLIneYqFtZY5Pcf2b8Q8A=" }}
+	{{- with try (resources.GetRemote $url) }}
+		{{- with .Err }}
+			{{- errorf "sweetalert2: %s" . }}
+		{{- else with .Value }}
+			{{- $js := . | resources.Copy "js/sweetalert2.min.js" | fingerprint }}
+			{{- if ne $js.Data.Integrity $hash }}
+				{{- errorf "sweetalert2: %s hash is %s, expected %s" $url $js.Data.Integrity $hash }}
+			{{- end }}
+	<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+		{{- else }}
+			{{- errorf "sweetalert2: %s returned nothing" $url }}
+		{{- end }}
+	{{- end }}
 	<script src="{{ "js/request.js" | relURL }}"></script>
 	<script src="{{ "js/validator.js" | relURL }}"></script>
 </body>
