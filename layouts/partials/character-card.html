@@ -63,7 +63,7 @@
 					<tr><th>Also known as</th><td>{{ range $i, $name := sort (slice | append .) }}{{ if $i }}<br>{{ end }}{{ $name }}{{ end }}</td></tr>
 					{{ end }}
 					{{ with $char.Params.transfers }}
-					<tr><th>Transfers</th><td>{{ delimit (sort (slice | append .)) ", " }}</td></tr>
+					<tr><th>Transfers</th><td>{{ delimit (slice | append .) ", " }}</td></tr>
 					{{ end }}
 				</table>
 				{{- end }}
