@@ -567,11 +567,35 @@ $portrait-width: 224px;
 }
 
 .post-body {
+	> h2 {
+		margin: 2rem 0 0.5rem;
+		font-size: 1.25rem;
+		color: var(--title-fg, var(--accent));
+
+		code {
+			font-size: 0.9rem;
+		}
+	}
+
+	> h3 {
+		margin: 1.5rem 0 0.5rem;
+		font-size: 1rem;
+		color: var(--accent);
+
+		code {
+			font-size: 0.9rem;
+		}
+	}
+
 	> p,
 	> ul,
 	> ol,
 	> table {
 		margin: 1rem 0 0;
+	}
+
+	li + li {
+		margin-top: 0.5rem;
 	}
 
 	blockquote p {
