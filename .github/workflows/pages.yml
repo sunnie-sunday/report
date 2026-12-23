@@ -42,7 +42,7 @@ jobs:
           hugo gen chromastyles --style="$style" > assets/css/chroma.css
 
       - name: Build site
-        run: hugo
+        run: hugo --buildFuture
 
       - name: Disable Jekyll processing
         run: touch output/.nojekyll
